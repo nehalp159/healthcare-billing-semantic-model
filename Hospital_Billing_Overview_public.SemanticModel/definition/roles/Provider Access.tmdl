@@ -1,0 +1,12 @@
+role 'Provider Access'
+	modelPermission: read
+
+	tablePermission Insurance =
+			[Insurance Provider]
+			    IN CALCULATETABLE (
+			        VALUES ( UserAccess[Insurance Provider] ),
+			        UserAccess[Email] = USERPRINCIPALNAME ()
+			    )
+
+	annotation PBI_Id = 39f7aca76ba34d3db1e29689a41b709b
+

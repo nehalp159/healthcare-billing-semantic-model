@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1275,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 598,
+            "y": 0
+          },
+          "nodeIndex": "Admissions",
+          "nodeLineageTag": "64de6c83-da34-4178-82ae-658edb70a522",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 98
+          },
+          "nodeIndex": "Condition",
+          "nodeLineageTag": "86cb1092-1ca1-4b96-a323-255c6486b58d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 98
+          },
+          "nodeIndex": "Insurance",
+          "nodeLineageTag": "0bc5e839-5ca7-4326-8718-c1264dc287a6",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 906,
+            "y": 51
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "ff9876b2-a1e6-48f0-8c7c-17909fefc510",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1190,
+            "y": 98
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "4fe24a69-1881-41b8-8e81-b3d812724061",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1758,
+            "y": 86
+          },
+          "nodeIndex": "UserAccess",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

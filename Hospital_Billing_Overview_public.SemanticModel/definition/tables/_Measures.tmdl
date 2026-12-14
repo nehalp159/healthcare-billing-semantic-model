@@ -1,0 +1,85 @@
+table _Measures
+	lineageTag: 4fe24a69-1881-41b8-8e81-b3d812724061
+
+	/// Sum of billing amounts across admissions. Includes 108 negative amounts, treated as refunds/adjustments.
+	measure 'Total Billing' = SUM(Admissions[Billing Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8fc9cda8-2f02-454b-88c6-deafdb02f7d1
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Number of admissions (one row per admission, after removing duplicates).
+	measure 'Admission Count' = COUNTROWS(Admissions)
+		formatString: #,0
+		lineageTag: 8a2f87b7-9b73-44df-a545-f6db71cd3d29
+
+		changedProperty = IsHidden
+
+	/// Billing as a share of total billing across all insurance providers. Respects other filters (year, condition). Under RLS, the total covers only the providers the user can see.
+	measure '% of Total Billing' =
+			
+			DIVIDE (
+			    [Total Billing],
+			    CALCULATE ( [Total Billing], ALL ( Insurance ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 08e08341-08c6-4144-a173-306dcc9077fc
+
+		changedProperty = IsHidden
+
+	/// Total billing for admissions where Admission Type = Emergency. Other filters still apply.
+	measure 'Emergency Billing' = CALCULATE([Total Billing], Admissions[Admission Type] = "Emergency")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5ae597a5-ff76-4c5d-92d5-fab896c26db9
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Billing from January 1 to the latest date in the current period. Not additive across years.
+	measure 'Billing YTD' = TOTALYTD ( [Total Billing], 'Date'[Date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 6fc8d81d-6901-4793-aac1-6fdb6521485e
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Billing for the same period one year earlier, capped at the last data date (7 May) so partial 2024 compares with Jan–May 2023. Blank for 2019 and 2020, where the prior year is missing or incomplete.
+	measure 'Billing PY YTD' =
+			
+			VAR FirstDataYear =
+			    YEAR ( CALCULATE ( MIN ( Admissions[Date of Admission] ), REMOVEFILTERS () ) )
+			RETURN
+			    IF (
+			        MAX ( 'Date'[Year] ) - 1 <= FirstDataYear,
+			        BLANK (),
+			        CALCULATE (
+			            [Billing YTD],
+			            CALCULATETABLE (
+			                SAMEPERIODLASTYEAR ( 'Date'[Date] ),
+			                'Date'[On or Before Last Data Date] = TRUE
+			            )
+			        )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 56ab803c-606b-448d-bd2b-cc6a3c0b892c
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

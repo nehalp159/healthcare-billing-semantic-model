@@ -1,0 +1,27 @@
+table Insurance
+	lineageTag: 0bc5e839-5ca7-4326-8718-c1264dc287a6
+
+	column 'Insurance Provider'
+		dataType: string
+		lineageTag: f467e965-ce7f-49e0-9a77-d931caa421b9
+		summarizeBy: none
+		sourceColumn: Insurance Provider
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Insurance = m
+		mode: import
+		source =
+				let
+				    Source = Admissions,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Insurance Provider"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

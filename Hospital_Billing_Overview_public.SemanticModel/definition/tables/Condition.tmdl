@@ -1,0 +1,27 @@
+table Condition
+	lineageTag: 86cb1092-1ca1-4b96-a323-255c6486b58d
+
+	column 'Medical Condition'
+		dataType: string
+		lineageTag: b047dbaa-e67e-4d41-8253-0acbc970258a
+		summarizeBy: none
+		sourceColumn: Medical Condition
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Condition = m
+		mode: import
+		source =
+				let
+				    Source = Admissions,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Medical Condition"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,162 @@
+table Admissions
+	lineageTag: 64de6c83-da34-4178-82ae-658edb70a522
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 291a9ada-e704-49a6-9f9a-b47d1accc0ee
+		summarizeBy: average
+		sourceColumn: Age
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Gender
+		dataType: string
+		lineageTag: 981726ad-270e-4613-90ea-0632c8a769ce
+		summarizeBy: none
+		sourceColumn: Gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Blood Type'
+		dataType: string
+		lineageTag: 3b662822-85a9-4387-8193-f449532f683d
+		summarizeBy: none
+		sourceColumn: Blood Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medical Condition'
+		dataType: string
+		isHidden
+		lineageTag: d2d73582-b60b-4246-97be-9f0914f38181
+		summarizeBy: none
+		sourceColumn: Medical Condition
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Admission'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 43ad7c95-325b-4215-a229-dbe984a0fef6
+		summarizeBy: none
+		sourceColumn: Date of Admission
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Insurance Provider'
+		dataType: string
+		isHidden
+		lineageTag: 06dadc67-1a5b-4357-a18b-a5f90f0a429e
+		summarizeBy: none
+		sourceColumn: Insurance Provider
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Billing Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 48796609-4179-419b-a594-5181d0ce5f09
+		summarizeBy: sum
+		sourceColumn: Billing Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Admission Type'
+		dataType: string
+		lineageTag: 23eba486-a781-4a2f-a180-2df0be8d3870
+		summarizeBy: none
+		sourceColumn: Admission Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discharge Date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 01af1cc0-4471-40e1-8c64-454a1aed6cf5
+		summarizeBy: none
+		sourceColumn: Discharge Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Medication
+		dataType: string
+		lineageTag: 2468190f-204e-4ab2-9fd3-ebaf0cb89839
+		summarizeBy: none
+		sourceColumn: Medication
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Test Results'
+		dataType: string
+		lineageTag: 4043818b-47cb-4d7e-a222-7f6456f8a3d7
+		summarizeBy: none
+		sourceColumn: Test Results
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Admission ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6475572-918e-4ba4-a020-be3d26259b1d
+		summarizeBy: count
+		sourceColumn: Admission ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Admissions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\pbi\Documents\healthcare_dataset.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Name", type text}, {"Age", Int64.Type}, {"Gender", type text}, {"Blood Type", type text}, {"Medical Condition", type text}, {"Date of Admission", type date}, {"Doctor", type text}, {"Hospital", type text}, {"Insurance Provider", type text}, {"Billing Amount", type number}, {"Room Number", Int64.Type}, {"Admission Type", type text}, {"Discharge Date", type date}, {"Medication", type text}, {"Test Results", type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Changed Type",{{"Name", Text.Proper, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Capitalized Each Word",{{"Name", Text.Trim, type text}, {"Gender", Text.Trim, type text}, {"Blood Type", Text.Trim, type text}, {"Medical Condition", Text.Trim, type text}, {"Doctor", Text.Trim, type text}, {"Hospital", Text.Trim, type text}, {"Insurance Provider", Text.Trim, type text}, {"Admission Type", Text.Trim, type text}, {"Medication", Text.Trim, type text}, {"Test Results", Text.Trim, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Trimmed Text", {"Name", "Gender", "Blood Type", "Medical Condition", "Date of Admission", "Doctor", "Hospital", "Insurance Provider", "Billing Amount", "Room Number", "Admission Type", "Discharge Date", "Medication", "Test Results"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"Room Number", type text}, {"Billing Amount", Currency.Type}}),
+				    #"Rounded Off" = Table.TransformColumns(#"Changed Type1",{{"Billing Amount", each Number.Round(_, 2), Currency.Type}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Rounded Off", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "Admission ID"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"Name", "Doctor", "Hospital", "Room Number"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

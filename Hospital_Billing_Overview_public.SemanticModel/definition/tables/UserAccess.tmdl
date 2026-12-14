@@ -1,0 +1,41 @@
+table UserAccess
+	isHidden
+	lineageTag: 479e9dd7-9cfb-494e-a921-c9013b366a83
+
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: a0cd2dfc-b4e0-48a2-9b7c-90845c1168ce
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Insurance Provider'
+		dataType: string
+		isHidden
+		lineageTag: fd394a6e-b56a-457a-9b20-caf4bd2af108
+		summarizeBy: none
+		sourceColumn: Insurance Provider
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UserAccess = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSkwtyUvUS8xLzKksLnFISc3N10vOz1XSUXIESSjF6kQrJWemY1fiDJIAKylKTc/MByrQy0lNTMFuCk4lvqkpmcmJRalKsbEA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Email = _t, #"Insurance Provider" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Email", type text}, {"Insurance Provider", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

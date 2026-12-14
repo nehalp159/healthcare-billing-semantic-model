@@ -1,0 +1,17 @@
+relationship AutoDetected_aec53190-4a65-4f40-9412-d9df79f84e01
+	fromColumn: Admissions.'Medical Condition'
+	toColumn: Condition.'Medical Condition'
+
+relationship AutoDetected_75269f0c-f3eb-4619-8bcf-95603b17bcf1
+	fromColumn: Admissions.'Insurance Provider'
+	toColumn: Insurance.'Insurance Provider'
+
+relationship 6aa9055e-88dc-01e8-32f3-0472273bca92
+	fromColumn: Admissions.'Date of Admission'
+	toColumn: Date.Date
+
+relationship 61c74e56-b872-c613-8f63-133b4eca5dec
+	isActive: false
+	fromColumn: Admissions.'Discharge Date'
+	toColumn: Date.Date
+

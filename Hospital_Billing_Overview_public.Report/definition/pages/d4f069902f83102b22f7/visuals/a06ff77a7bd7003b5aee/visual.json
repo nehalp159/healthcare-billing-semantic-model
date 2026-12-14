@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a06ff77a7bd7003b5aee",
+  "position": {
+    "x": 0,
+    "y": 211.0534351145038,
+    "z": 2,
+    "height": 329.7709923664122,
+    "width": 959.63358778625945,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Insurance"
+                    }
+                  },
+                  "Property": "Insurance Provider"
+                }
+              },
+              "queryRef": "Insurance.Insurance Provider",
+              "nativeQueryRef": "Insurance Provider"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Admission Count"
+                }
+              },
+              "queryRef": "_Measures.Admission Count",
+              "nativeQueryRef": "Admission Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Billing"
+                }
+              },
+              "queryRef": "_Measures.Total Billing",
+              "nativeQueryRef": "Total Billing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% of Total Billing"
+                }
+              },
+              "queryRef": "_Measures.% of Total Billing",
+              "nativeQueryRef": "% of Total Billing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Emergency Billing"
+                }
+              },
+              "queryRef": "_Measures.Emergency Billing",
+              "nativeQueryRef": "Emergency Billing"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "52b48f4ec27004e4932c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Insurance"
+              }
+            },
+            "Property": "Insurance Provider"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "982eef600c6c2e686a91",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Admission Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "903d039c0e55a51197c7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Billing"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d21b6213120a72272425",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "% of Total Billing"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6d5057a60c4073055760",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Emergency Billing"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
